@@ -53,3 +53,11 @@ A integração contínua no GitHub valida a interface, constrói a imagem Docker
 - `docker compose logs --tail=100 elastic web` exibe falhas de inicialização, mapeamento ou indexação.
 - `/api/health/live` indica se a API responde. `/api/health` também consulta a saúde do índice.
 - Se o Vite retornar erro de proxy, confirme a URL da API no terminal em que o backend foi iniciado.
+
+Se o Docker Desktop falhar no build ao executar o SDK .NET, experimente um builder isolado. Crie-o uma vez e reutilize-o nos próximos builds.
+
+```sh
+docker buildx create --name atlas-brasil-build --driver docker-container
+docker compose build --builder atlas-brasil-build
+docker compose up -d --no-build --wait
+```

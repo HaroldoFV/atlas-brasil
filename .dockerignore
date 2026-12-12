@@ -3,6 +3,7 @@
 !backend/**
 backend/bin/
 backend/obj/
+backend/.env*
 !frontend/
 !frontend/**
 frontend/node_modules/

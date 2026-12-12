@@ -1,0 +1,101 @@
+[
+  {
+    "id": "lencois-maranhenses", "name": "Lençóis Maranhenses", "state": "Maranhão", "uf": "MA", "region": "Nordeste", "category": "Natureza", "weight": 100,
+    "aliases": ["Lençóis", "dunas", "lagoas", "parque nacional", "Barreirinhas"],
+    "summary": "Dunas brancas e lagoas de água doce entre o sertão e o mar.",
+    "detail": "Barreirinhas, Santo Amaro e Atins são portas de entrada para essa paisagem do Maranhão. Os caminhos entre as dunas revelam lagoas formadas pela água das chuvas.",
+    "image": "lencois"
+  },
+  {
+    "id": "chapada-dos-veadeiros", "name": "Chapada dos Veadeiros", "state": "Goiás", "uf": "GO", "region": "Centro-Oeste", "category": "Aventura", "weight": 98,
+    "aliases": ["Veadeiros", "chapadas", "cachoeiras", "trilhas", "natureza", "Alto Paraíso"],
+    "summary": "Trilhas, cânions e quedas d’água no coração do Cerrado.",
+    "detail": "Alto Paraíso de Goiás, São Jorge e Cavalcante dão acesso a diferentes trechos da Chapada. Rios cortam o planalto e abrem caminhos entre campos, cachoeiras e formações de quartzo.",
+    "image": "chapada"
+  },
+  {
+    "id": "paraty", "name": "Paraty", "state": "Rio de Janeiro", "uf": "RJ", "region": "Sudeste", "category": "Cultura", "weight": 96,
+    "aliases": ["Parati", "cidades históricas", "cidade histórica", "arquitetura", "litoral", "praias"],
+    "summary": "Ruas de pedra e casario colonial entre a serra e a baía.",
+    "detail": "No litoral sul fluminense, o centro histórico reúne igrejas, ateliês e praças junto ao cais. A Serra da Bocaina e as ilhas da baía completam a paisagem de Paraty.",
+    "image": "paraty"
+  },
+  {
+    "id": "chapada-diamantina", "name": "Chapada Diamantina", "state": "Bahia", "uf": "BA", "region": "Nordeste", "category": "Aventura", "weight": 92,
+    "aliases": ["Diamantina", "chapadas", "trilhas", "cachoeiras", "natureza", "Vale do Capão"],
+    "summary": "Vales profundos e antigos caminhos de garimpo no interior baiano.",
+    "detail": "Lençóis, Mucugê e o Vale do Capão são pontos de partida para descobrir serras, grutas e rios entre os paredões da Chapada."
+  },
+  {
+    "id": "fernando-de-noronha", "name": "Fernando de Noronha", "state": "Pernambuco", "uf": "PE", "region": "Nordeste", "category": "Praias", "weight": 90,
+    "aliases": ["Noronha", "mergulho", "ilhas", "praia", "litoral"],
+    "summary": "Um arquipélago de águas claras e morros vulcânicos no Atlântico.",
+    "detail": "A ilha principal reúne a Baía do Sancho, o Morro do Pico e trilhas com vista para o mar. A vida marinha é parte central da experiência no arquipélago."
+  },
+  {
+    "id": "ouro-preto", "name": "Ouro Preto", "state": "Minas Gerais", "uf": "MG", "region": "Sudeste", "category": "Cultura", "weight": 88,
+    "aliases": ["cidades históricas", "cidade histórica", "barroco", "arquitetura"],
+    "summary": "Ladeiras, igrejas barrocas e mirantes entre as serras mineiras.",
+    "detail": "O antigo núcleo de Vila Rica preserva pontes, chafarizes e conjuntos arquitetônicos que contam a história do ciclo do ouro em Minas Gerais."
+  },
+  {
+    "id": "jericoacoara", "name": "Jericoacoara", "state": "Ceará", "uf": "CE", "region": "Nordeste", "category": "Praias", "weight": 86,
+    "aliases": ["Jeri", "dunas", "lagoas", "praia", "litoral"],
+    "summary": "Vila de ruas de areia cercada por dunas e lagoas no Ceará.",
+    "detail": "Caminhos à beira-mar ligam a vila à Praia da Malhada e à região da Pedra Furada. As dunas fazem parte da paisagem do parque nacional."
+  },
+  {
+    "id": "jalapao", "name": "Jalapão", "state": "Tocantins", "uf": "TO", "region": "Norte", "category": "Natureza", "weight": 84,
+    "aliases": ["fervedouros", "cerrado", "dunas", "aventura"],
+    "summary": "Fervedouros, veredas e dunas douradas no Cerrado tocantinense.",
+    "detail": "O calor das chapadas encontra nascentes de água transparente. Mateiros e São Félix do Tocantins integram os caminhos pela região."
+  },
+  {
+    "id": "foz-do-iguacu", "name": "Foz do Iguaçu", "state": "Paraná", "uf": "PR", "region": "Sul", "category": "Natureza", "weight": 82,
+    "aliases": ["Iguaçu", "cataratas", "cachoeiras", "parque nacional"],
+    "summary": "Passarelas diante das cataratas e trilhas na Mata Atlântica.",
+    "detail": "Na fronteira com a Argentina, o Rio Iguaçu forma um conjunto de quedas cercadas pela floresta. O lado brasileiro oferece vistas panorâmicas."
+  },
+  {
+    "id": "sao-luis", "name": "São Luís", "state": "Maranhão", "uf": "MA", "region": "Nordeste", "category": "Cultura", "weight": 80,
+    "aliases": ["cidades históricas", "cidade histórica", "azulejos", "arquitetura"],
+    "summary": "Fachadas de azulejo e ritmos maranhenses perto do mar.",
+    "detail": "Pelos bairros da Praia Grande e do Desterro, o casario preserva azulejos e varandas de ferro. Mercados e praças aproximam música, festas e culinária."
+  },
+  {
+    "id": "sao-thome-das-letras", "name": "São Thomé das Letras", "state": "Minas Gerais", "uf": "MG", "region": "Sudeste", "category": "Aventura", "weight": 76,
+    "aliases": ["São Tomé das Letras", "cachoeiras", "trilhas", "montanhas"],
+    "summary": "Casas de pedra e horizontes abertos no alto da serra mineira.",
+    "detail": "Grutas e cachoeiras pontuam a área rural do município. No centro, ruas e construções revelam a presença do quartzito da região."
+  },
+  {
+    "id": "ilha-grande", "name": "Ilha Grande", "state": "Rio de Janeiro", "uf": "RJ", "region": "Sudeste", "category": "Praias", "weight": 74,
+    "aliases": ["Abraão", "Lopes Mendes", "trilhas", "praia", "litoral"],
+    "summary": "Enseadas e caminhos de mata no litoral de Angra dos Reis.",
+    "detail": "A Vila do Abraão concentra os embarques para praias da ilha. Trilhas atravessam a floresta e ligam pequenas comunidades costeiras."
+  },
+  {
+    "id": "chapada-dos-guimaraes", "name": "Chapada dos Guimarães", "state": "Mato Grosso", "uf": "MT", "region": "Centro-Oeste", "category": "Natureza", "weight": 72,
+    "aliases": ["Guimarães", "chapadas", "cachoeiras", "trilhas"],
+    "summary": "Paredões de arenito e mirantes nos arredores de Cuiabá.",
+    "detail": "Os tons avermelhados das escarpas contrastam com a vegetação do Cerrado. A cachoeira Véu de Noiva é uma das paisagens do parque nacional."
+  },
+  {
+    "id": "alter-do-chao", "name": "Alter do Chão", "state": "Pará", "uf": "PA", "region": "Norte", "category": "Praias", "weight": 70,
+    "aliases": ["Tapajós", "Santarém", "praia", "praias de rio", "Amazônia"],
+    "summary": "Bancos de areia clara às margens do Rio Tapajós.",
+    "detail": "A vila pertence a Santarém. Com a variação do nível do rio, a paisagem alterna praias de água doce e passeios por florestas alagadas."
+  },
+  {
+    "id": "florianopolis", "name": "Florianópolis", "state": "Santa Catarina", "uf": "SC", "region": "Sul", "category": "Praias", "weight": 68,
+    "aliases": ["Floripa", "surfe", "praia", "litoral", "ilhas"],
+    "summary": "Praias, lagoas e vilas de pescadores na Ilha de Santa Catarina.",
+    "detail": "Entre a Lagoa da Conceição e o sul da ilha, trilhas alcançam costões e enseadas. A parte continental completa o território da capital."
+  },
+  {
+    "id": "bonito", "name": "Bonito", "state": "Mato Grosso do Sul", "uf": "MS", "region": "Centro-Oeste", "category": "Natureza", "weight": 66,
+    "aliases": ["flutuação", "grutas", "mergulho", "rios"],
+    "summary": "Rios transparentes e cavernas na Serra da Bodoquena.",
+    "detail": "A paisagem calcária favorece a transparência da água. Os passeios de flutuação permitem observar peixes e vegetação submersa."
+  }
+]

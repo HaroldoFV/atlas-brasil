@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+ <symbol id="compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m16 8-2.8 5.2L8 16l2.8-5.2Z"/></symbol>
+ <symbol id="layers" viewBox="0 0 24 24"><path d="m3 8 9-5 9 5-9 5zM3 12l9 5 9-5M3 16l9 5 9-5"/></symbol>
+ <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+ <symbol id="pin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.1"/></symbol>
+ <symbol id="book" viewBox="0 0 24 24"><path d="M3 5c3.3-.9 6.3-.6 9 1.2C15 4.4 18 4 21 5v14c-3.3-.9-6.3-.6-9 1.2C9.3 18.4 6.3 18.1 3 19zM12 6.2v14"/></symbol>
+ <symbol id="spark" viewBox="0 0 24 24"><path d="m12 2 2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></symbol>
+ <symbol id="mountain" viewBox="0 0 24 24"><path d="m2 19 7-12 4 6 2-3 7 9zM7 11l2 2 2-2"/></symbol>
+ <symbol id="leaf" viewBox="0 0 24 24"><path d="M4 20C5 12 10 9 18 6M6 16C2 4 16 5 21 3c0 9-3 17-13 15"/></symbol>
+ <symbol id="culture" viewBox="0 0 24 24"><path d="m3 8 9-5 9 5H3Zm2 12h14M4 17h16M7 10v5m5-5v5m5-5v5"/></symbol>
+ <symbol id="grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1.2"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1.2"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1.2"/><rect x="14" y="14" width="6.5" height="6.5" rx="1.2"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+ <symbol id="enter" viewBox="0 0 24 24"><path d="M19 5v8H5m5-5-5 5 5 5"/></symbol>
+ <symbol id="waves" viewBox="0 0 24 24"><path d="M2 8q2.5 3.4 5 0 2.5-3.4 5 0 2.5 3.4 5 0 2.5-3.4 5 0M2 15q2.5 3.4 5 0 2.5-3.4 5 0 2.5 3.4 5 0 2.5-3.4 5 0"/></symbol>
+ <symbol id="database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 4 16 4 16 0V5M4 12v7c0 4 16 4 16 0v-7"/></symbol>
+</svg>

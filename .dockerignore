@@ -1,0 +1,13 @@
+*
+!backend/
+!backend/**
+backend/bin/
+backend/obj/
+!frontend/
+!frontend/**
+frontend/node_modules/
+frontend/dist/
+frontend/tests/
+frontend/.env*
+!data/
+!data/catalogo.json

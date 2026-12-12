@@ -1,0 +1,49 @@
+name: atlas-brasil-elastic-local
+
+services:
+  elastic:
+    image: docker.elastic.co/elasticsearch/elasticsearch:9.5.5
+    environment:
+      discovery.type: single-node
+      xpack.security.enabled: "false"
+      xpack.ml.enabled: "false"
+      ES_JAVA_OPTS: "-Xms512m -Xmx512m"
+    mem_limit: 1g
+    volumes:
+      - indice:/usr/share/elasticsearch/data
+    ports:
+      - target: 9200
+        host_ip: 127.0.0.1
+        protocol: tcp
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:9200/_cluster/health?wait_for_status=yellow&timeout=5s"]
+      interval: 5s
+      timeout: 8s
+      retries: 30
+      start_period: 30s
+    networks: [busca]
+
+  web:
+    build: .
+    environment:
+      Elasticsearch__Url: http://elastic:9200
+      Elasticsearch__Index: ${ATLAS_INDEX:-atlas-destinos-v1}
+    depends_on:
+      elastic:
+        condition: service_healthy
+    ports:
+      - target: 8080
+        host_ip: 127.0.0.1
+        protocol: tcp
+    networks: [busca]
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-T", "4", "-O", "/dev/null", "http://127.0.0.1:8080/api/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+
+networks:
+  busca: {}
+
+volumes:
+  indice: {}

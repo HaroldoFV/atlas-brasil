@@ -1,38 +1,38 @@
 # Elasticsearch
 
-## Conexão
+## Connection
 
-| Configuração da API | Padrão | Uso |
+| API setting | Default | Purpose |
 | --- | --- | --- |
-| `Elasticsearch__Url` | `http://127.0.0.1:9200` | Endereço HTTP do cluster. No Compose, o serviço web usa `http://elastic:9200` |
-| `Elasticsearch__Index` | `atlas-destinos-v1` | Nome de um índice dedicado. No Compose local, altere com `ATLAS_INDEX` |
-| `Elasticsearch__Replicas` | `0` | Quantidade de réplicas usada ao criar o índice |
-| `Elasticsearch__ApiKey` | — | Chave codificada do Elasticsearch, usada com uma URL HTTPS |
+| `Elasticsearch__Url` | `http://127.0.0.1:9200` | HTTP address of the cluster. The Compose web service uses `http://elastic:9200` |
+| `Elasticsearch__Index` | `atlas-destinos-v1` | Name of a dedicated index. In the local Compose setup, set `ATLAS_INDEX` to change it |
+| `Elasticsearch__Replicas` | `0` | Number of replicas used when creating the index |
+| `Elasticsearch__ApiKey` | — | Encoded Elasticsearch API key. Requires an HTTPS URL |
 
-O backend registra um único `ElasticsearchClient` para reutilizar conexões. O Compose deste projeto é voltado ao desenvolvimento local, com Elasticsearch em nó único, segurança desativada e portas publicadas apenas em loopback. Para usar um cluster protegido, forneça HTTPS e a chave por meio do ambiente de execução. A chave precisa de permissões para verificar a saúde do cluster, consultar o índice, criá-lo e fazer a escrita em lote com refresh. [Conexão do cliente .NET](https://www.elastic.co/docs/reference/elasticsearch/clients/dotnet/connecting) · [Privilégios da API Bulk](https://www.elastic.co/docs/api/elasticsearch/operation/operation-bulk)
+The backend shares one `ElasticsearchClient` instance so it can reuse connections. The Compose setup is for local development. It runs a single Elasticsearch node with security disabled and publishes ports only on the loopback interface. For a secured cluster, configure the HTTPS endpoint and pass the API key through the runtime environment. The key needs permission to check cluster health, search and create the index, and perform bulk writes with refresh. [.NET client connection guide](https://www.elastic.co/docs/reference/elasticsearch/clients/dotnet/connecting) · [Bulk API privileges](https://www.elastic.co/docs/api/elasticsearch/operation/operation-bulk)
 
-## Índice e relevância
+## Indexing and relevance
 
-O catálogo em `data/catalogo.json` usa IDs estáveis, campos de localização, apelidos e pesos editoriais positivos. Na inicialização, a API valida esse arquivo, cria o índice quando necessário e grava os documentos em lote com seus IDs. A gravação substitui o documento por inteiro, inclusive quando um campo opcional foi removido. A API verifica as falhas individuais e aguarda o refresh antes de aceitar tráfego.
+The catalog in `data/catalogo.json` uses stable IDs, location fields, aliases, and positive editorial weights. At startup, the API validates the file, creates the index if needed, and writes the documents in bulk using their IDs. Each write replaces the whole document, so optional fields removed from the catalog also disappear from the indexed document. The API checks individual write failures and waits for a refresh before accepting traffic.
 
-O mapeamento é estrito. Os campos de busca usam o analisador `portugues_simples`, com tokenização padrão, lowercase e asciifolding. Assim, `lenc` encontra **Lençóis Maranhenses** e o resultado preserva os acentos. As sugestões usam um campo `completion` alimentado com nomes, apelidos, localizações, categorias e pesos. O Elasticsearch organiza esses termos em uma estrutura de prefixos em memória. [Sugestões por prefixo na documentação da Elastic](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/search-suggesters#completion-suggester)
+The index uses strict mappings. Search fields use the `portugues_simples` analyzer, which combines the standard tokenizer with the `lowercase` and `asciifolding` filters. For example, `lenc` matches **Lençóis Maranhenses** while the result preserves its accents. The `completion` field uses names, aliases, locations, categories, and weights. Elasticsearch stores those terms in an in-memory prefix structure. [Elasticsearch completion suggester](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/search-suggesters#completion-suggester)
 
-A busca textual combina `cross_fields`, que encontra termos distribuídos pelos campos, com `phrase_prefix`, que valoriza sequências e permite prefixos na última palavra. Nome e apelidos têm os maiores pesos. Quando a pontuação textual empata, entra o peso editorial.
+Full-text search combines `cross_fields`, which matches terms across multiple fields, with `phrase_prefix`, which favors phrases and accepts a prefix for the final word. Names and aliases have the highest boosts. The editorial weight breaks ties in text relevance scores.
 
-## Atualize o catálogo e o mapeamento
+## Update the catalog and mappings
 
-Para incluir um destino ou editar campos, altere `data/catalogo.json` e execute `docker compose up -d --build --wait`. Preserve o ID ao corrigir o conteúdo de um destino e associe ilustrações a arquivos em `frontend/public/img/`.
+To add a destination or edit its fields, change `data/catalogo.json` and run `docker compose up -d --build --wait`. Keep the destination ID when editing its content. Add illustrations to `frontend/public/img/` and reference them from the catalog.
 
-Para remover um destino, trocar um ID ou mudar o analisador e o mapeamento, use um índice novo. A inicialização substitui os documentos presentes no catálogo. Documentos com IDs já ausentes permanecem no índice anterior.
+Create a new index when you remove a destination, change its ID, or change the analyzer or mappings. Startup indexing replaces the documents that are in the catalog. Documents whose IDs were removed stay in the previous index.
 
 ```sh
 ATLAS_INDEX=atlas-destinos-v2 docker compose up -d --build --wait
 ATLAS_URL="http://$(docker compose port web 8080)" node --test tests/search.test.mjs
 ```
 
-Defina `ATLAS_INDEX` com o novo valor no ambiente ou no arquivo local `.env` para reutilizá-lo nas próximas execuções. O índice anterior permanece no mesmo volume e pode servir de referência para uma reversão. Em uma implantação com várias réplicas da API, aponte todas as instâncias da mesma versão para o índice preparado para aquela versão.
+Set `ATLAS_INDEX` in your environment or local `.env` file to keep using the new index on subsequent runs. The previous index stays in the same volume and can be used for rollback. For a deployment with multiple API instances, point every instance of a given release to the index prepared for that release.
 
-## Inspecione o índice local
+## Inspect the local index
 
 ```sh
 ELASTIC_URL="http://$(docker compose port elastic 9200)"
@@ -42,4 +42,4 @@ curl -fsS "$ELASTIC_URL/$INDEX/_mapping?pretty"
 curl -fsS "$ELASTIC_URL/$INDEX/_count?pretty"
 ```
 
-O catálogo inicial contém 16 documentos. Os endpoints usam projeção de campos e dispensam a contagem total de hits. A listagem completa foi dimensionada para esse catálogo pequeno. Antes de ampliar o volume de dados, defina a paginação da API e ajuste o tamanho dos lotes de indexação.
+The starter catalog contains 16 documents. Search endpoints retrieve only the fields they need and skip total hit counts. The full catalog listing is sized for this small dataset. Before scaling it up, add API pagination and adjust the indexing batch size.

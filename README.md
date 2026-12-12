@@ -1,10 +1,10 @@
 # Atlas Brasil
 
-Busca de destinos brasileiros com autocomplete, relevância textual e uma página que explica o caminho da consulta. A interface usa Vue 3 e Vite. A API ASP.NET Core 10 serve a interface e consulta o Elasticsearch. O catálogo inicial tem 16 destinos.
+Explore Brazilian destinations with autocomplete and relevance-ranked search. The app includes a guide that explains how each query reaches Elasticsearch. Vue 3 and Vite power the frontend, and an ASP.NET Core 10 API serves the interface and queries Elasticsearch. The starter catalog contains 16 destinations.
 
-## Execute com Docker
+## Run with Docker
 
-Pré-requisito: Docker com Compose v2.
+You need Docker with Compose v2.
 
 ```sh
 git clone https://github.com/HaroldoFV/atlas-brasil.git
@@ -13,21 +13,21 @@ docker compose up -d --build --wait
 printf 'Atlas Brasil: http://%s\n' "$(docker compose port web 8080)"
 ```
 
-Abra o endereço exibido e experimente buscar `cha` ou `maranhao`. O Compose atribui portas em `127.0.0.1`. Consulte a porta novamente após recriar um contêiner. Use `docker compose stop` para parar os serviços e preservar o índice.
+Open the address shown and try searching for `cha` or `maranhao`. Compose assigns ports on `127.0.0.1`. Check the port again if you recreate a container. Use `docker compose stop` to stop the services and keep the index.
 
-## Explore o código
+## Project structure
 
-| Pasta | Responsabilidade |
+| Directory | Responsibility |
 | --- | --- |
-| [backend/](backend/) | Rotas HTTP, catálogo e integração com Elasticsearch |
-| [frontend/](frontend/) | Páginas Vue, componentes e fluxo de busca |
-| [data/](data/) | Catálogo editorial usado para construir o índice |
-| [tests/](tests/) | Testes de integração contra a aplicação em execução |
-| [docs/](docs/) | Guias de desenvolvimento, arquitetura, API e Elasticsearch |
+| [backend/](backend/) | HTTP endpoints, catalog validation, and Elasticsearch integration |
+| [frontend/](frontend/) | Vue pages, components, and search flow |
+| [data/](data/) | Curated destination catalog used to populate the index |
+| [tests/](tests/) | Integration tests against the running application |
+| [docs/](docs/) | Development, architecture, API, and Elasticsearch guides |
 
-## Documentação
+## Documentation
 
-- [Desenvolvimento local e testes](docs/desenvolvimento.md)
-- [Arquitetura e fluxo da busca](docs/arquitetura.md)
-- [Contrato HTTP da API](docs/api.md)
-- [Configuração e operação do Elasticsearch](docs/elasticsearch.md)
+- [Local development and testing](docs/desenvolvimento.md)
+- [Architecture and search flow](docs/arquitetura.md)
+- [HTTP API reference](docs/api.md)
+- [Elasticsearch configuration and operations](docs/elasticsearch.md)

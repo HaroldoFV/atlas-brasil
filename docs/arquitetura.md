@@ -1,36 +1,37 @@
-# Arquitetura
+# Architecture
 
 ```mermaid
 flowchart LR
-    Browser["Navegador · Vue"] -->|HTTPS ou HTTP local| Web["ASP.NET Core · interface e API"]
-    Web -->|Cliente .NET| Elastic["Elasticsearch · índice de destinos"]
-    Catalog["data/catalogo.json"] -->|Validação e indexação na inicialização| Web
+    Browser["Browser · Vue"] -->|HTTPS or local HTTP| Web["ASP.NET Core · frontend and API"]
+    Web -->|.NET client| Elastic["Elasticsearch · destination index"]
+    Catalog["data/catalogo.json"] -->|Validation and indexing at startup| Web
 ```
 
-`backend/Program.cs` monta a aplicação. `Endpoints/` trata parâmetros, códigos HTTP e sondas de saúde. `Catalogs/` carrega e valida os dados editoriais. `Search/` configura o cliente, prepara o índice e traduz os casos de uso em consultas tipadas do Elasticsearch.
+`backend/Program.cs` wires up the application. `Endpoints/` handles request parameters, HTTP status codes, and health probes. `Catalogs/` loads and validates the curated data. `Search/` configures the client, prepares the index, and implements application search operations using typed Elasticsearch queries.
 
-`frontend/src/pages/` contém Explorar e Como funciona. `components/` contém a caixa de busca e a lista de destinos. `search/` concentra o cliente HTTP, o estado dos resultados e a sincronização com a URL. A consulta em `/?q=chapada` pode ser compartilhada, e os botões de voltar e avançar do navegador restauram a tela correspondente.
+`frontend/src/pages/` contains the Explore and How it works pages. `components/` contains the search box and destination list. `search/` manages the HTTP client, result state, and URL synchronization. You can share a search such as `/?q=chapada` and use the browser's Back and Forward buttons to restore the corresponding view.
 
-O Docker compila a interface com Vite e publica o backend com os arquivos de lock. A imagem final reúne os arquivos estáticos e o runtime ASP.NET, executado por um usuário sem privilégios.
+Docker builds the frontend with Vite and publishes the backend using locked dependencies. The final image includes the static files and the ASP.NET runtime, which runs as a non-root user.
 
-## Fluxo da busca
+## Search flow
 
 ```mermaid
 sequenceDiagram
-    actor Pessoa
+    actor User
     participant Vue
     participant API
     participant Elastic as Elasticsearch
-    Pessoa->>Vue: Digita cha
-    Vue->>Vue: Aguarda 150 ms
+    User->>Vue: Types cha
+    Vue->>Vue: Waits 150 ms
     Vue->>API: GET /api/suggest?q=cha
-    API->>Elastic: Completion por prefixo
-    Elastic-->>API: Opções ranqueadas por peso
-    API-->>Vue: Até seis destinos distintos
-    Pessoa->>Vue: Confirma a busca
+    API->>Elastic: Prefix completion
+    Elastic-->>API: Options ranked by weight
+    API-->>Vue: Up to six distinct destinations
+    User->>Vue: Submits the search
     Vue->>API: GET /api/search?q=...
-    API->>Elastic: Consulta textual
-    Elastic-->>Vue: Resultados via API
+    API->>Elastic: Full-text query
+    Elastic-->>API: Search results
+    API-->>Vue: Search results
 ```
 
-Uma nova digitação cancela a requisição anterior de sugestões. Uma mudança de URL cancela a busca de resultados em andamento. A caixa de pesquisa oferece setas, Enter e Escape para operar a lista pelo teclado.
+Typing again cancels the previous suggestion request. A URL change cancels any in-flight results request. Use the arrow keys, Enter, and Escape to navigate the suggestions by keyboard.

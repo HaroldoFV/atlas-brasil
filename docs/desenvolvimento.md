@@ -1,8 +1,8 @@
-# Desenvolvimento local
+# Local development
 
-Use Docker com Compose v2. Para editar com recarregamento local, instale também Node.js 24 e o SDK .NET 10. Execute os comandos a partir da raiz do repositório.
+Use Docker with Compose v2. For local development with hot reload, also install Node.js 24 and the .NET 10 SDK. Run these commands from the repository root.
 
-## Execute a aplicação completa
+## Run the full application
 
 ```sh
 docker compose up -d --build --wait
@@ -11,11 +11,11 @@ ATLAS_URL="http://$(docker compose port web 8080)"
 curl -fsS "$ATLAS_URL/api/health"
 ```
 
-O contêiner `web` executa a API e serve a interface compilada na mesma origem. O volume `indice` guarda os dados do Elasticsearch entre inicializações. `docker compose stop` para os serviços e `docker compose up -d --wait` os retoma.
+The `web` container runs the API and serves the compiled frontend from the same origin. The `indice` volume stores Elasticsearch data between runs. Use `docker compose stop` to stop the services and `docker compose up -d --wait` to restart them.
 
-## Edite com recarregamento local
+## Develop with hot reload
 
-Suba o Elasticsearch e execute o backend em um terminal.
+Start Elasticsearch and run the backend in a terminal.
 
 ```sh
 docker compose up -d --wait elastic
@@ -24,16 +24,16 @@ Elasticsearch__Url="http://$(docker compose port elastic 9200)" \
   dotnet watch --project backend/Atlas.Api.csproj run --no-launch-profile -- --urls http://127.0.0.1:8080
 ```
 
-Execute a interface em outro terminal.
+Run the frontend in another terminal.
 
 ```sh
 npm ci --prefix frontend
 npm --prefix frontend run dev
 ```
 
-Abra a URL impressa pelo Vite. O servidor de desenvolvimento encaminha `/api` para `http://127.0.0.1:8080`. Se a API rodar em outra porta, inicie o Vite com `ATLAS_API_URL` apontando para o novo endereço.
+Open the URL that Vite prints. The development server proxies `/api` to `http://127.0.0.1:8080`. If the API uses another port, set `ATLAS_API_URL` to the API address when you start Vite.
 
-## Valide uma mudança
+## Validate changes
 
 ```sh
 npm ci --prefix frontend
@@ -45,16 +45,16 @@ docker compose up -d --build --wait
 ATLAS_URL="http://$(docker compose port web 8080)" node --test tests/search.test.mjs
 ```
 
-A integração contínua no GitHub valida a interface, constrói a imagem Docker e roda os testes HTTP com o Elasticsearch real. Alterações nas dependências devem incluir os respectivos arquivos de lock.
+GitHub Actions tests the frontend, builds the Docker image, and runs the HTTP integration tests against Elasticsearch. Include the corresponding lockfiles when you change dependencies.
 
-## Diagnostique falhas
+## Troubleshoot
 
-- `docker compose ps -a` exibe portas e estado dos contêineres.
-- `docker compose logs --tail=100 elastic web` exibe falhas de inicialização, mapeamento ou indexação.
-- `/api/health/live` indica se a API responde. `/api/health` também consulta a saúde do índice.
-- Se o Vite retornar erro de proxy, confirme a URL da API no terminal em que o backend foi iniciado.
+- `docker compose ps -a` shows container status and published ports.
+- `docker compose logs --tail=100 elastic web` shows startup, mapping, and indexing errors.
+- `/api/health/live` checks whether the API process responds. `/api/health` also checks index health.
+- If Vite reports a proxy error, check the API's listening address in the backend terminal.
 
-Se o Docker Desktop falhar no build ao executar o SDK .NET, experimente um builder isolado. Crie-o uma vez e reutilize-o nos próximos builds.
+If Docker Desktop fails while running the .NET SDK during the build, try an isolated builder. Create it once and reuse it for subsequent builds.
 
 ```sh
 docker buildx create --name atlas-brasil-build --driver docker-container

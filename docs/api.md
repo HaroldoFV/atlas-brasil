@@ -1,16 +1,16 @@
-# API HTTP
+# HTTP API
 
-A interface e a API usam a mesma origem. Para descobrir a origem local, execute `docker compose port web 8080` e acrescente `http://` ao endereço exibido.
+The frontend and API share the same origin. To find the local origin, run `docker compose port web 8080` and prefix the returned address with `http://`.
 
-| Método e rota | Parâmetros | Resposta de sucesso |
+| Method and endpoint | Parameters | Successful response |
 | --- | --- | --- |
-| `GET /api/suggest` | `q` com o prefixo | Até seis sugestões distintas ordenadas por peso. Prefixo em branco devolve `[]` |
-| `GET /api/search` | `q` com a consulta | Destinos ordenados por relevância e peso. Consulta em branco lista o catálogo por peso |
-| `GET /api/featured` | — | Até três destinos com ilustração, ordenados por peso |
-| `GET /api/health` | — | `{"status":"ok"}` quando o índice está disponível |
-| `GET /api/health/live` | — | `{"status":"ok"}` enquanto a aplicação responde |
+| `GET /api/suggest` | `q` is the prefix | Up to six distinct suggestions ranked by weight. A blank prefix returns `[]` |
+| `GET /api/search` | `q` is the search query | Destinations ranked by relevance and weight. A blank query lists the catalog by weight |
+| `GET /api/featured` | — | Up to three illustrated destinations ranked by weight |
+| `GET /api/health` | — | `{"status":"ok"}` when the index is available |
+| `GET /api/health/live` | — | `{"status":"ok"}` while the application responds |
 
-Todos os endpoints retornam JSON. `q` é opcional, tem espaços nas extremidades removidos e aceita até 120 unidades UTF-16. O campo opcional `image` contém o nome-base do arquivo WebP e é omitido quando não há ilustração. Os IDs são estáveis e correspondem aos IDs do catálogo.
+All endpoints return JSON. The optional `q` parameter is trimmed and accepts up to 120 UTF-16 code units. The optional `image` field contains the WebP filename without its extension. Responses omit the field when an illustration is unavailable. IDs are stable and match the catalog entries.
 
 ```sh
 ATLAS_URL="http://$(docker compose port web 8080)"
@@ -18,6 +18,6 @@ curl -fsS -G "$ATLAS_URL/api/suggest" --data-urlencode 'q=cha'
 curl -fsS -G "$ATLAS_URL/api/search" --data-urlencode 'q=maranhao'
 ```
 
-Sugestões incluem `id`, `name`, `state`, `uf` e `category`. As buscas e os destaques incluem também `region`, `summary`, `detail` e, quando disponível, `image`.
+Suggestions include `id`, `name`, `state`, `uf`, and `category`. Search results and featured destinations also include `region`, `summary`, `detail`, and `image` when available.
 
-Uma consulta acima do limite recebe HTTP 400 com `{"error":"Use até 120 caracteres."}`. Uma falha no Elasticsearch retorna HTTP 503. As rotas de busca usam o campo `error` e a sonda do índice responde com `{"status":"indisponível"}`. Erros internos inesperados recebem HTTP 500 com mensagem genérica. Os detalhes ficam nos logs do backend.
+A query above the limit returns HTTP 400 with `{"error":"Use até 120 caracteres."}`. If Elasticsearch is unavailable, the API returns HTTP 503. Search endpoints use the `error` field, and the index health probe returns `{"status":"indisponível"}`. Unexpected failures return HTTP 500 with a generic message. The backend logs contain the details.
